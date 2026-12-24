@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>COUNTER-SURVEILLANCE TRAINING SIMULATION | ARS SECURITY</title>
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="stage"></div>
+<div id="labels"></div>
+
+<!-- ============ TOP BAR ============ -->
+<header id="topbar">
+  <div class="brand">
+    <svg class="shield" viewBox="0 0 64 74" aria-hidden="true">
+      <path d="M32 2 L60 11 V38 C60 55 47 66 32 72 C17 66 4 55 4 38 V11 Z" fill="#0b0b0c" stroke="#f2c73c" stroke-width="4"/>
+      <path d="M32 10 L52 16 V37 C52 49 43 58 32 63 C21 58 12 49 12 37 V16 Z" fill="none" stroke="#f2c73c" stroke-width="1.6"/>
+      <circle cx="32" cy="33" r="8" fill="none" stroke="#f2c73c" stroke-width="3"/>
+      <path d="M27 44 h10 l-2 8 h-6 z" fill="#f2c73c"/>
+    </svg>
+    <div class="brand-text">
+      <b>ARS SECURITY</b>
+      <span>AL-AREESH SECURITY SERVICES</span>
+      <span class="ar">العريش للخدمات الأمنية</span>
+    </div>
+  </div>
+
+  <div class="titleblock">
+    <h1>COUNTER-SURVEILLANCE TRAINING SIMULATION <i>|</i> محاكاة تدريب المراقبة المضادة</h1>
+    <div class="pillars">
+      <span class="p-red">DENY <em>الحرمان</em></span>
+      <span class="dot">•</span>
+      <span class="p-green">DETECT <em>الكشف</em></span>
+      <span class="dot">•</span>
+      <span class="p-gold">DETER <em>الردع</em></span>
+      <span class="sep"></span>
+      <span class="center">ARS SECURITY TRAINING CENTER</span>
+    </div>
+  </div>
+
+  <div class="mission">
+    <span class="k">MISSION FLOW</span>
+    <span class="v">OBSERVE → DOCUMENT → REPORT → ASSESS → RESPOND</span>
+    <span class="v ar">ملاحظة ← توثيق ← إبلاغ ← تقييم ← استجابة</span>
+  </div>
+</header>
+
+<!-- ============ LEFT PANEL ============ -->
+<aside id="leftPanel" class="panel">
+  <h2>TRAINING MODULES <span>محاور التدريب</span></h2>
+  <div class="tabs" id="leftTabs">
+    <button class="tab active" data-module="m1"><i>1</i> المفاهيم والتهديدات</button>
+    <button class="tab" data-module="m2"><i>2</i> مؤشرات المراقبة</button>
+    <button class="tab" data-module="m3"><i>3</i> الحرمان والكشف والردع</button>
+  </div>
+  <div class="mod-body" id="leftBody"></div>
+</aside>
+
+<!-- ============ RIGHT PANEL ============ -->
+<aside id="rightPanel" class="panel">
+  <h2>RESPONSE &amp; PROTECTION <span>الحماية والاستجابة</span></h2>
+  <div class="status">
+    <span class="live"></span> SIMULATION MODE <b>ACTIVE</b>
+    <span class="ar">وضع المحاكاة: نشط</span>
+  </div>
+  <div class="tabs" id="rightTabs">
+    <button class="tab active" data-module="m4"><i>4</i> بروتوكولات الاستجابة</button>
+    <button class="tab" data-module="m5"><i>5</i> إجراءات الحماية</button>
+  </div>
+  <div class="mod-body" id="rightBody"></div>
+  <div class="score">
+    <div class="score-row"><span>التقييم <em>SCORE</em></span><b id="scoreVal">0 / 5</b></div>
+    <div class="bar"><div id="scoreBar"></div></div>
+    <div class="score-row small"><span>القطاعات المعالجة</span><span id="solvedVal">0 / 5</span></div>
+  </div>
+</aside>
+
+<!-- ============ BOTTOM CONTROLS ============ -->
+<div id="dock">
+  <div class="dockgroup">
+    <label class="chk"><input type="checkbox" id="tglOverlay" checked><span>الطبقة التكتيكية</span><em>TACTICAL OVERLAY</em></label>
+    <label class="chk"><input type="checkbox" id="tglPaths" checked><span>مسارات الدوريات</span><em>PATROLS</em></label>
+    <label class="chk"><input type="checkbox" id="tglLabels" checked><span>التسميات</span><em>LABELS</em></label>
+  </div>
+  <div class="dockgroup pillars-mini">
+    <button class="mini p-red" data-jump="2">DENY<em>الحرمان</em></button>
+    <button class="mini p-green" data-jump="3">DETECT<em>الكشف</em></button>
+    <button class="mini p-gold" data-jump="4">DETER<em>الردع</em></button>
+    <button class="mini p-blue" data-jump="5">RESPOND<em>الاستجابة</em></button>
+  </div>
+</div>
+
+<div id="hint">انقر على أي قطاع في المشهد لعرض سيناريو تدريبي · Drag للدوران · Scroll للتقريب</div>
+
+<!-- ============ SCENARIO CARD ============ -->
+<section id="scenario" class="hidden" role="dialog" aria-live="polite">
+  <button id="closeScenario" class="close" aria-label="إغلاق">✕</button>
+  <div class="sc-head">
+    <span id="scBadge" class="badge">SECTOR</span>
+    <h3 id="scTitle">—</h3>
+    <p id="scEn">—</p>
+  </div>
+  <p id="scBrief" class="brief"></p>
+  <div class="chips" id="scChips"></div>
+  <p class="q" id="scQuestion"></p>
+  <div class="options" id="scOptions"></div>
+  <div class="feedback hidden" id="scFeedback"></div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
